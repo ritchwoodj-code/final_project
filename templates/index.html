@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emotion Detector</title>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script>
+        function RunSentimentAnalysis() {
+            var textToAnalyze = document.getElementById("textToAnalyze").value;
+            $.ajax({
+                url: "/emotionDetector?textToAnalyze=" + encodeURIComponent(textToAnalyze),
+                type: "GET",
+                success: function(response) {
+                    document.getElementById("system_response").innerHTML = response;
+                },
+                error: function() {
+                    document.getElementById("system_response").innerHTML = "Request failed.";
+                }
+            });
+        }
+    </script>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 40px;">
+    <h1 style="color: #FF61C7;">Emotion Detector</h1>
+    <br><br>
+    <textarea id="textToAnalyze" rows="4" cols="60"></textarea>
+    <br><br>
+    <button onclick="RunSentimentAnalysis()">Run Sentiment Analysis</button>
+    <br><br>
+    <div id="system_response"></div>
+</body>
+</html>
